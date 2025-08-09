@@ -1,0 +1,108 @@
+---
+// ProductGrid.astro
+import ProductCard from './ProductCard.astro';
+
+// Datos de los productos
+const productos = [
+	{
+		id: "drives",
+		titulo: "Drives",
+		descripcion: "Optimiza el control de motores con nuestra gama de convertidores de frecuencia, soft-starters y servoaccionamientos de alta precisión.",
+		imagenURL: "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+	},
+	{
+		id: "automatizacion",
+		titulo: "Automatización Industrial",
+		descripcion: "Soluciones de control robustas con nuestros PLC, HMI intuitivas y unidades remotas para una gestión centralizada y eficiente.",
+		imagenURL: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+	},
+	{
+		id: "tableros",
+		titulo: "Tableros Eléctricos",
+		descripcion: "Soluciones de potencia a medida, desde switching rooms/E-houses y tableros TTA hasta convertidores de frecuencia ensamblados.",
+		imagenURL: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+	},
+	{
+		id: "controls",
+		titulo: "Controls",
+		descripcion: "Componentes de control fiables, incluyendo condensadores, contactores, relés electrónicos y sistemas de control de motores.",
+		imagenURL: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+	}
+];
+---
+
+<section class="section products-section" id="productos">
+	<div class="container">
+		<div class="section-header">
+			<h2 class="section-title">Nuestras Líneas de Productos</h2>
+			<p class="section-subtitle">
+				Descubre nuestra completa gama de soluciones para automatización industrial
+			</p>
+		</div>
+		<div class="products-grid">
+			{productos.map((producto) => (
+				<ProductCard
+					id={producto.id}
+					titulo={producto.titulo}
+					descripcion={producto.descripcion}
+					imagenURL={producto.imagenURL}
+				/>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.products-section {
+		background-color: var(--color-light);
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.section-title {
+		color: var(--color-secondary);
+		font-size: 2.5rem;
+		font-weight: 700;
+		margin-bottom: 1rem;
+	}
+
+	.section-subtitle {
+		color: var(--color-gray);
+		font-size: 1.125rem;
+		max-width: 600px;
+		margin: 0 auto;
+		line-height: 1.6;
+	}
+
+	.products-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+		margin-top: 2rem;
+	}
+
+	@media (max-width: 768px) {
+		.section-title {
+			font-size: 2rem;
+		}
+
+		.section-subtitle {
+			font-size: 1rem;
+		}
+
+		.products-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.products-grid {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+	}
+</style>

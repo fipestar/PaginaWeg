@@ -1,0 +1,215 @@
+---
+// ContactForm.astro
+---
+
+<section class="section contact-section" id="contacto">
+	<div class="container">
+		<div class="contact-wrapper">
+			<div class="contact-info">
+				<h2 class="section-title">Contáctanos</h2>
+				<p class="contact-description">
+					¿Tienes un proyecto en mente? Nuestro equipo de expertos está listo para ayudarte a encontrar la solución perfecta para tus necesidades de automatización industrial.
+				</p>
+				<div class="contact-details">
+					<div class="contact-item">
+						<h4>Oficina Principal</h4>
+						<p>Carrera 36 el rudal<br>Zipaquira, Colombia</p>
+					</div>
+					<div class="contact-item">
+						<h4>Teléfono</h4>
+						<p>319 257 4996</p>
+					</div>
+					<div class="contact-item">
+						<h4>Email</h4>
+						<p>contacto@g2control.com</p>
+					</div>
+				</div>
+			</div>
+			<div class="contact-form-wrapper">
+				<form class="contact-form" action="#" method="POST">
+					<div class="form-group">
+						<label for="nombre">Nombre *</label>
+						<input 
+							type="text" 
+							id="nombre" 
+							name="nombre" 
+							required 
+							placeholder="Tu nombre completo"
+						>
+					</div>
+					<div class="form-group">
+						<label for="email">Email *</label>
+						<input 
+							type="email" 
+							id="email" 
+							name="email" 
+							required 
+							placeholder="tu@email.com"
+						>
+					</div>
+					<div class="form-group">
+						<label for="empresa">Nombre de la Empresa</label>
+						<input 
+							type="text" 
+							id="empresa" 
+							name="empresa" 
+							placeholder="Nombre de tu empresa"
+						>
+					</div>
+					<div class="form-group">
+						<label for="mensaje">Mensaje *</label>
+						<textarea 
+							id="mensaje" 
+							name="mensaje" 
+							rows="5" 
+							required 
+							placeholder="Cuéntanos sobre tu proyecto o consulta..."
+						></textarea>
+					</div>
+					<button type="submit" class="btn btn-submit">
+						Enviar Consulta
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.contact-section {
+		background-color: var(--color-white);
+	}
+
+	.contact-wrapper {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.section-title {
+		color: var(--color-secondary);
+		font-size: 2.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+	}
+
+	.contact-description {
+		color: var(--color-gray);
+		font-size: 1.125rem;
+		line-height: 1.6;
+		margin-bottom: 2rem;
+	}
+
+	.contact-details {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.contact-item h4 {
+		color: var(--color-primary);
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+	}
+
+	.contact-item p {
+		color: var(--color-gray);
+		margin: 0;
+	}
+
+	.contact-form-wrapper {
+		background-color: var(--color-light);
+		padding: 2rem;
+		border-radius: 1rem;
+		box-shadow: var(--shadow);
+	}
+
+	.contact-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.form-group {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.form-group label {
+		color: var(--color-secondary);
+		font-weight: 500;
+		margin-bottom: 0.5rem;
+	}
+
+	.form-group input,
+	.form-group textarea {
+		padding: 0.75rem;
+		border: 2px solid #e5e7eb;
+		border-radius: 0.5rem;
+		font-family: inherit;
+		font-size: 1rem;
+		transition: border-color 0.3s ease;
+		background-color: var(--color-white);
+	}
+
+	.form-group input:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--color-primary);
+	}
+
+	.form-group textarea {
+		resize: vertical;
+		min-height: 120px;
+	}
+
+	.btn-submit {
+		background-color: var(--color-primary);
+		color: var(--color-white);
+		padding: 1rem 2rem;
+		border: none;
+		border-radius: 0.5rem;
+		font-weight: 600;
+		font-size: 1.1rem;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		margin-top: 1rem;
+	}
+
+	.btn-submit:hover {
+		background-color: #1e40af;
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	@media (max-width: 768px) {
+		.contact-wrapper {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.section-title {
+			font-size: 2rem;
+		}
+
+		.contact-description {
+			font-size: 1rem;
+		}
+
+		.contact-form-wrapper {
+			padding: 1.5rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.contact-form-wrapper {
+			padding: 1rem;
+		}
+
+		.form-group input,
+		.form-group textarea {
+			padding: 0.6rem;
+		}
+	}
+</style>

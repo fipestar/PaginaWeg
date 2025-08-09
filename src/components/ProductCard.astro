@@ -1,0 +1,106 @@
+---
+// ProductCard.astro
+export interface Props {
+	id: string;
+	titulo: string;
+	descripcion: string;
+	imagenURL: string;
+}
+
+const { id, titulo, descripcion, imagenURL } = Astro.props;
+---
+
+<article class="product-card" id={id}>
+	<div class="card-image">
+		<img src={imagenURL} alt={titulo} loading="lazy" />
+	</div>
+	<div class="card-content">
+		<h3 class="card-title">{titulo}</h3>
+		<p class="card-description">{descripcion}</p>
+		<button class="card-button">Ver más</button>
+	</div>
+</article>
+
+<style>
+	.product-card {
+		background: var(--color-white);
+		border-radius: 1rem;
+		overflow: hidden;
+		box-shadow: var(--shadow);
+		transition: all 0.3s ease;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.product-card:hover {
+		transform: translateY(-8px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.card-image {
+		height: 200px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.card-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
+
+	.product-card:hover .card-image img {
+		transform: scale(1.05);
+	}
+
+	.card-content {
+		padding: 1.5rem;
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.card-title {
+		color: var(--color-primary);
+		font-size: 1.25rem;
+		font-weight: 600;
+		margin-bottom: 1rem;
+	}
+
+	.card-description {
+		color: var(--color-gray);
+		margin-bottom: 1.5rem;
+		flex-grow: 1;
+		line-height: 1.6;
+	}
+
+	.card-button {
+		background-color: transparent;
+		color: var(--color-primary);
+		border: 2px solid var(--color-primary);
+		padding: 0.5rem 1rem;
+		border-radius: 0.5rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		align-self: flex-start;
+	}
+
+	.card-button:hover {
+		background-color: var(--color-primary);
+		color: var(--color-white);
+		transform: translateY(-2px);
+	}
+
+	@media (max-width: 768px) {
+		.card-content {
+			padding: 1rem;
+		}
+
+		.card-title {
+			font-size: 1.125rem;
+		}
+	}
+</style>
